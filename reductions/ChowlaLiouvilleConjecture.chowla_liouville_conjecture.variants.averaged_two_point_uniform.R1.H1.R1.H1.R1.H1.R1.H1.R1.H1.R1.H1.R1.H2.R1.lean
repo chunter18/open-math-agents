@@ -9,7 +9,7 @@ import Mathlib
 
 * `H1` collects everything that needs a Vinogradov–Korobov zero-free region: Lemma 11 of
   Matomäki–Radziwiłł (Halász inequality for primes) and a lower bound for
-  `Re ∑_{y<p≤z} χ(p) p^{-1-iu}` in the range `y ≥ exp((log(|u|+3))^{3/4})`.
+  `Re ∑_{y<p≤z} χ(p) p^{-1-iu}` in the range `y ≥ exp((log(|u|+3))^{17/20})`.
 * `H2` is the classical remainder: Proposition 1 for every multiplicative `f` with `|f| ≤ 1`
   satisfying the corresponding prime-sum condition, conditional on Lemma 11.
 * `main` checks that `f = λχ` is multiplicative and bounded, with `f(p) = -χ(p)`, so `H1`(b)
@@ -22,43 +22,43 @@ open Finset Filter
 open scoped Topology
 
 /-- The Vinogradov–Korobov input: (a) Matomäki–Radziwiłł's Lemma 11 (the Halász inequality for
-primes, with the saving `exp(-log P/(log T)^{3/4})`, weaker than the stated `2/3 + ε`), and (b) for
+primes, with the saving `exp(-log P/(log T)^{17/20})`, weaker than the stated `2/3 + ε`), and (b) for
 each Dirichlet character `χ`, `Re ∑_{y<p≤z} χ(p) p^{-1-iu}` is bounded below once
-`y ≥ exp((log(|u|+3))^{3/4})`. For `|u| ≥ 1` this is the prime number theorem for `L(s,χ)` with
+`y ≥ exp((log(|u|+3))^{17/20})`. For `|u| ≥ 1` this is the prime number theorem for `L(s,χ)` with
 the Vinogradov–Korobov error term (the main term is `≪ 1/(|u| log y)`); for `|u| ≤ 1` it is
 classical. -/
 def H1 : Prop :=
   (∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 3 ≤ T → ∀ P : ℕ, 2 ≤ P → ∀ c : ℕ → ℂ, ∀ Ts : Finset ℝ,
     (∀ t ∈ Ts, |t| ≤ T) → (∀ t ∈ Ts, ∀ r ∈ Ts, t ≠ r → 1 ≤ |t - r|) →
     ∑ t ∈ Ts, ‖∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, c p * (p : ℂ) ^ (-(t * Complex.I))‖ ^ 2 ≤
-      C * (P + Ts.card * P * Real.exp (-(Real.log P / Real.log T ^ ((3 : ℝ) / 4))) * Real.log T ^ 2) *
+      C * (P + Ts.card * P * Real.exp (-(Real.log P / Real.log T ^ ((17 : ℝ) / 20))) * Real.log T ^ 2) *
         ∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, ‖c p‖ ^ 2 / Real.log P) ∧
   ∀ q : ℕ, 1 ≤ q → ∀ χ : DirichletCharacter ℂ q, ∃ K : ℝ, ∀ u y z : ℝ,
-    Real.exp (Real.log (|u| + 3) ^ ((3 : ℝ) / 4)) ≤ y → y ≤ z →
+    Real.exp (Real.log (|u| + 3) ^ ((17 : ℝ) / 20)) ≤ y → y ≤ z →
     -K ≤ (∑ p ∈ (Finset.Ioc ⌊y⌋₊ ⌊z⌋₊).filter Nat.Prime,
       χ (p : ZMod q) * (p : ℂ) ^ (-(1 + u * Complex.I))).re
 
 /-- Matomäki–Radziwiłł's Proposition 1 for complex multiplicative `|f| ≤ 1`, given Lemma 11 (the
 first premise, the same statement as `H1`(a)), and assuming
-`Re ∑_{y<p≤z} f(p) p^{-1-iu} ≤ K` for `y ≥ exp((log(|u|+3))^{3/4})`.
+`Re ∑_{y<p≤z} f(p) p^{-1-iu} ≤ K` for `y ≥ exp((log(|u|+3))^{17/20})`.
 
 Why it holds: MR's argument uses realness of `f` only through Lemma 2 in the Halász step for
 `R_{v,H}` (§8.3), which is applied, via Lemma 5, to `f g_𝒥` with `g_𝒥` killing the primes in a
 union `U` of sieving intervals. For `|u| ≤ X²`,
 `D(f g_𝒥, p^{iu}; X)² = log log X - Re ∑_{p ≤ X, p ∉ U} f(p) p^{-1-iu} + O(1)`.
-The primes below `y₀ = exp((log(|u|+3))^{3/4})` contribute at most `(3/4) log log X + O(1)`
+The primes below `y₀ = exp((log(|u|+3))^{17/20})` contribute at most `(17/20) log log X + O(1)`
 trivially, and above `y₀` the complement of `U` is at most `J + 1` intervals, each contributing
 at most `K`. Since `J ≤ log log X/(2 log log Q₁)`, this gives
-`D(f g_𝒥, p^{iu}; X)² ≥ (1/5) log log X` once `Q₁` is large, for every `|u| ≤ X²`, small `u`
+`D(f g_𝒥, p^{iu}; X)² ≥ (1/10) log log X` once `Q₁` is large, for every `|u| ≤ X²`, small `u`
 included; so Halász gives the saving at every height and a fixed `T₀` suffices. -/
 def H2 : Prop :=
   (∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 3 ≤ T → ∀ P : ℕ, 2 ≤ P → ∀ c : ℕ → ℂ, ∀ Ts : Finset ℝ,
     (∀ t ∈ Ts, |t| ≤ T) → (∀ t ∈ Ts, ∀ r ∈ Ts, t ≠ r → 1 ≤ |t - r|) →
     ∑ t ∈ Ts, ‖∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, c p * (p : ℂ) ^ (-(t * Complex.I))‖ ^ 2 ≤
-      C * (P + Ts.card * P * Real.exp (-(Real.log P / Real.log T ^ ((3 : ℝ) / 4))) * Real.log T ^ 2) *
+      C * (P + Ts.card * P * Real.exp (-(Real.log P / Real.log T ^ ((17 : ℝ) / 20))) * Real.log T ^ 2) *
         ∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, ‖c p‖ ^ 2 / Real.log P) →
   ∀ f : ℕ → ℂ, f 1 = 1 → (∀ m n, Nat.Coprime m n → f (m * n) = f m * f n) → (∀ n, ‖f n‖ ≤ 1) →
-  (∃ K : ℝ, ∀ u y z : ℝ, Real.exp (Real.log (|u| + 3) ^ ((3 : ℝ) / 4)) ≤ y → y ≤ z →
+  (∃ K : ℝ, ∀ u y z : ℝ, Real.exp (Real.log (|u| + 3) ^ ((17 : ℝ) / 20)) ≤ y → y ≤ z →
     (∑ p ∈ (Finset.Ioc ⌊y⌋₊ ⌊z⌋₊).filter Nat.Prime, f p * (p : ℂ) ^ (-(1 + u * Complex.I))).re ≤ K) →
   ∀ ε : ℝ, 0 < ε → ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∃ h₀ : ℕ, ∀ᶠ Y : ℕ in atTop, ∀ h : ℕ, h₀ ≤ h → h ≤ Y →
     ∃ I : List (ℕ × ℕ), (∀ pr ∈ I, 2 ≤ pr.1 ∧ pr.1 ≤ pr.2 ∧ 2 * Real.log pr.2 ^ 2 ≤ Real.log Y) ∧
@@ -96,7 +96,7 @@ theorem main : H1 → H2 → OMA.R_ChowlaLiouvilleConjecture_chowla_liouville_co
     simp [hf, ArithmeticFunction.liouville_apply hp.ne_zero,
       ArithmeticFunction.cardFactors_apply_prime hp]
   obtain ⟨K, hK⟩ := hNP q hq χ
-  have hfNP : ∃ K : ℝ, ∀ u y z : ℝ, Real.exp (Real.log (|u| + 3) ^ ((3 : ℝ) / 4)) ≤ y → y ≤ z →
+  have hfNP : ∃ K : ℝ, ∀ u y z : ℝ, Real.exp (Real.log (|u| + 3) ^ ((17 : ℝ) / 20)) ≤ y → y ≤ z →
       (∑ p ∈ (Finset.Ioc ⌊y⌋₊ ⌊z⌋₊).filter Nat.Prime, f p * (p : ℂ) ^ (-(1 + u * Complex.I))).re ≤ K := by
     refine ⟨K, fun u y z hy hyz => ?_⟩
     have e : ∑ p ∈ (Finset.Ioc ⌊y⌋₊ ⌊z⌋₊).filter Nat.Prime, f p * (p : ℂ) ^ (-(1 + u * Complex.I)) =

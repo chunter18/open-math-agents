@@ -270,10 +270,10 @@ def H4 : Prop :=
   (∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 3 ≤ T → ∀ P : ℕ, 2 ≤ P → ∀ c : ℕ → ℂ, ∀ Ts : Finset ℝ,
     (∀ t ∈ Ts, |t| ≤ T) → (∀ t ∈ Ts, ∀ r ∈ Ts, t ≠ r → 1 ≤ |t - r|) →
     ∑ t ∈ Ts, ‖∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, c p * (p : ℂ) ^ (-(t * Complex.I))‖ ^ 2 ≤
-      C * (P + Ts.card * P * exp (-(log P / log T ^ ((3 : ℝ) / 4))) * log T ^ 2) *
+      C * (P + Ts.card * P * exp (-(log P / log T ^ ((17 : ℝ) / 20))) * log T ^ 2) *
         ∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, ‖c p‖ ^ 2 / log P) →
   ∀ f : ℕ → ℂ, f 1 = 1 → (∀ m n, Nat.Coprime m n → f (m * n) = f m * f n) → (∀ n, ‖f n‖ ≤ 1) →
-  (∃ K : ℝ, ∀ u y z : ℝ, exp (log (|u| + 3) ^ ((3 : ℝ) / 4)) ≤ y → y ≤ z →
+  (∃ K : ℝ, ∀ u y z : ℝ, exp (log (|u| + 3) ^ ((17 : ℝ) / 20)) ≤ y → y ≤ z →
     (∑ p ∈ (Finset.Ioc ⌊y⌋₊ ⌊z⌋₊).filter Nat.Prime, f p * (p : ℂ) ^ (-(1 + u * Complex.I))).re ≤ K) →
   ∀ ε : ℝ, 0 < ε → ∃ L₀ : ℝ, ∀ L : ℝ, L₀ ≤ L → ∀ᶠ Y : ℕ in atTop,
     let I : List (ℕ × ℕ) := ((List.range' 1 Y).map fun j : ℕ =>

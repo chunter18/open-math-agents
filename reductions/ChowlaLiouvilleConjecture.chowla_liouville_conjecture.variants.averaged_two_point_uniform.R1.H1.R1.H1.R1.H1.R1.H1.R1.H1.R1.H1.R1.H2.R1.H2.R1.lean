@@ -152,15 +152,15 @@ and the prime-sum condition on `f`: the mean square over `E` (a superset of the 
 is small. Lemma 8 at level `J` bounds well-spaced subsets of `E` by `T^{2/5 + o(1)} X^{o(1)}`;
 Lemma 9 handles the small values of the prime polynomial, Lemma 11 the large ones. The pointwise
 Halász bound for `R_{v,H}` comes from Lemmas 3 and 5: by the parent's argument, the prime-sum
-condition gives `D(f g_𝒥, p^{iu}; X)² ≥ (1/5) log log X` for `|u| ≤ X²`. -/
+condition gives `D(f g_𝒥, p^{iu}; X)² ≥ (1/10) log log X` for `|u| ≤ X²`. -/
 def H3 : Prop :=
   (∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 3 ≤ T → ∀ P : ℕ, 2 ≤ P → ∀ c : ℕ → ℂ, ∀ Ts : Finset ℝ,
     (∀ t ∈ Ts, |t| ≤ T) → (∀ t ∈ Ts, ∀ r ∈ Ts, t ≠ r → 1 ≤ |t - r|) →
     ∑ t ∈ Ts, ‖∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, c p * (p : ℂ) ^ (-(t * Complex.I))‖ ^ 2 ≤
-      C * (P + Ts.card * P * exp (-(log P / log T ^ ((3 : ℝ) / 4))) * log T ^ 2) *
+      C * (P + Ts.card * P * exp (-(log P / log T ^ ((17 : ℝ) / 20))) * log T ^ 2) *
         ∑ p ∈ (Finset.Ioc P (2 * P)).filter Nat.Prime, ‖c p‖ ^ 2 / log P) →
   ∀ f : ℕ → ℂ, f 1 = 1 → (∀ m n, Nat.Coprime m n → f (m * n) = f m * f n) → (∀ n, ‖f n‖ ≤ 1) →
-  (∃ K : ℝ, ∀ u y z : ℝ, exp (log (|u| + 3) ^ ((3 : ℝ) / 4)) ≤ y → y ≤ z →
+  (∃ K : ℝ, ∀ u y z : ℝ, exp (log (|u| + 3) ^ ((17 : ℝ) / 20)) ≤ y → y ≤ z →
     (∑ p ∈ (Finset.Ioc ⌊y⌋₊ ⌊z⌋₊).filter Nat.Prime, f p * (p : ℂ) ^ (-(1 + u * Complex.I))).re ≤ K) →
   ∀ ε : ℝ, 0 < ε → ∃ L₀ : ℝ, ∀ L : ℝ, L₀ ≤ L → ∀ᶠ Y : ℕ in atTop,
     let I : List (ℕ × ℕ) := ((List.range' 1 Y).map fun j : ℕ =>
@@ -184,7 +184,7 @@ theorem main : H1 → H2 → H3 → OMA.R_ChowlaLiouvilleConjecture_chowla_liouv
       (fun n => conj (f n)) (m * n) = (fun n => conj (f n)) m * (fun n => conj (f n)) n := by
     intro m n h; simp [hfm m n h]
   have hfcb : ∀ n, ‖(fun n => conj (f n)) n‖ ≤ 1 := by intro n; simpa using hfb n
-  have hfcNP : ∃ K : ℝ, ∀ u y z : ℝ, exp (log (|u| + 3) ^ ((3 : ℝ) / 4)) ≤ y → y ≤ z →
+  have hfcNP : ∃ K : ℝ, ∀ u y z : ℝ, exp (log (|u| + 3) ^ ((17 : ℝ) / 20)) ≤ y → y ≤ z →
       (∑ p ∈ (Finset.Ioc ⌊y⌋₊ ⌊z⌋₊).filter Nat.Prime,
         (fun n => conj (f n)) p * (p : ℂ) ^ (-(1 + u * Complex.I))).re ≤ K := by
     obtain ⟨K, hK⟩ := hNP
